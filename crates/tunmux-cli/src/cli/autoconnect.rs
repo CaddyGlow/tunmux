@@ -191,7 +191,10 @@ pub fn connection_spec(args: &[String]) -> anyhow::Result<ConnectionSpec> {
     if let Some(source) = source {
         options.insert(
             "source_digest".into(),
-            vec![format!("{:x}", Sha256::digest(std::fs::read(source)?))],
+            vec![Sha256::digest(std::fs::read(source)?)
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect()],
         );
     }
     // Retain a replayable argv; effective defaults and absolute source paths are frozen.

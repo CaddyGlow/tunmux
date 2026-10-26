@@ -279,16 +279,22 @@ fn generate_client_ephemeral(
     n: &BigUint,
     n_minus_one: &BigUint,
 ) -> Result<(BigUint, BigUint)> {
-    use num_bigint::RandBigInt;
+    use rand::RngCore;
     let mut rng = rand::thread_rng();
     let lower_bound = BigUint::from(BIT_LENGTH * 2);
+    let bits = n_minus_one.bits();
+    let mut bytes = vec![0u8; bits.div_ceil(8) as usize];
 
     for _ in 0..64 {
-        // Generate a in range [0, N-1)
-        let a_secret = rng.gen_biguint_below(n_minus_one);
+        // Generate a in range [0, N-1): draw `bits` random bits, reject if out of range
+        rng.fill_bytes(&mut bytes);
+        if !bits.is_multiple_of(8) {
+            bytes[0] &= (1u8 << (bits % 8)) - 1;
+        }
+        let a_secret = BigUint::from_bytes_be(&bytes);
 
-        // Reject if too small (must be > BIT_LENGTH * 2 = 4096)
-        if a_secret <= lower_bound {
+        // Reject if too small (must be > BIT_LENGTH * 2 = 4096) or not below N-1
+        if a_secret <= lower_bound || &a_secret >= n_minus_one {
             continue;
         }
 

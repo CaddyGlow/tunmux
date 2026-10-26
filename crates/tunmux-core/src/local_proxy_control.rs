@@ -21,7 +21,10 @@ fn control_directory() -> PathBuf {
 }
 fn control(pid: &Path) -> PathBuf {
     use sha2::{Digest, Sha256};
-    let digest = format!("{:x}", Sha256::digest(pid.as_os_str().as_encoded_bytes()));
+    let digest: String = Sha256::digest(pid.as_os_str().as_encoded_bytes())
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect();
     control_directory().join(format!("{}.sock", &digest[..32]))
 }
 fn secure_control_directory(create: bool) -> anyhow::Result<()> {

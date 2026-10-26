@@ -1,5 +1,5 @@
 use aes::cipher::{
-    block_padding::Pkcs7, BlockDecryptMut, BlockEncryptMut, BlockSizeUser, KeyIvInit,
+    block_padding::Pkcs7, BlockModeDecrypt, BlockModeEncrypt, BlockSizeUser, KeyIvInit,
 };
 #[cfg(feature = "crypto-aws-lc")]
 use aws_lc_rs::rsa::{Pkcs1PublicEncryptingKey, PublicEncryptingKey};
@@ -146,7 +146,7 @@ impl AirVpnCrypto {
         let mut buf = vec![0u8; plaintext.len() + pad_len];
         buf[..plaintext.len()].copy_from_slice(plaintext);
         let encrypted = Aes256CbcEnc::new(&aes_key.into(), &aes_iv.into())
-            .encrypt_padded_mut::<Pkcs7>(&mut buf, plaintext.len())
+            .encrypt_padded::<Pkcs7>(&mut buf, plaintext.len())
             .map_err(|e| AppError::AirVpnCrypto(format!("AES encrypt failed: {}", e)))?;
 
         let d_param = B64.encode(encrypted);
@@ -165,7 +165,7 @@ impl AirVpnCrypto {
     pub fn decrypt_response(&self, ciphertext: &[u8], session: &SessionKeys) -> Result<String> {
         let mut buf = ciphertext.to_vec();
         let plaintext = Aes256CbcDec::new(&session.key.into(), &session.iv.into())
-            .decrypt_padded_mut::<Pkcs7>(&mut buf)
+            .decrypt_padded::<Pkcs7>(&mut buf)
             .map_err(|e| AppError::AirVpnCrypto(format!("AES decrypt failed: {}", e)))?;
 
         String::from_utf8(plaintext.to_vec())

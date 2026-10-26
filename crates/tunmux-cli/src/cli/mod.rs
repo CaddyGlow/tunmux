@@ -1648,6 +1648,7 @@ mod tests {
     // tunmux-core spawns the binary with these argument lists.
     #[test]
     fn test_parse_argv_spawned_by_core() {
+        #[cfg_attr(not(feature = "proton"), allow(unused_mut))]
         let mut spawned = vec![
             vec![
                 "privileged",

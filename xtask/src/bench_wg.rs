@@ -176,7 +176,7 @@ pub fn main(args: &[String]) -> Result<()> {
     let report = json!({
         "kernel": fs::read_to_string("/proc/sys/kernel/osrelease")?.trim(),
         "machine": std::env::consts::ARCH,
-        "binary_sha256": format!("{:x}", Sha256::digest(fs::read(&opts.binary)?)),
+        "binary_sha256": Sha256::digest(fs::read(&opts.binary)?).iter().map(|b| format!("{b:02x}")).collect::<String>(),
         "seconds": opts.seconds, "streams": opts.streams, "mtu": opts.mtu,
         "delay_ms_each_way": opts.delay_ms, "backends": opts.backends,
         "requested_repeats": opts.repeats,
