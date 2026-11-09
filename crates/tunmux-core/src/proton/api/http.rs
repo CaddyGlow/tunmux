@@ -22,7 +22,7 @@ impl ProtonClient {
         headers.insert("x-pm-appversion", HeaderValue::from_static(APP_VERSION));
         headers.insert("User-Agent", HeaderValue::from_static(USER_AGENT));
 
-        let client = Client::builder()
+        let client = crate::shared::http::client_builder()
             .default_headers(headers)
             .build()
             .map_err(AppError::Http)?;
@@ -40,7 +40,7 @@ impl ProtonClient {
         headers.insert("x-pm-appversion", HeaderValue::from_static(APP_VERSION));
         headers.insert("User-Agent", HeaderValue::from_static(USER_AGENT));
 
-        let client = Client::builder()
+        let client = crate::shared::http::client_builder()
             .default_headers(headers)
             .build()
             .map_err(AppError::Http)?;

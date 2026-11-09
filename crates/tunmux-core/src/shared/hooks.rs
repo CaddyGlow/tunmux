@@ -792,7 +792,7 @@ fn fetch_ipinfo_summary_optional(
 }
 
 fn build_http_client(timeout: Duration, runtime: Option<&HookRuntime>) -> anyhow::Result<Client> {
-    let mut builder = Client::builder().timeout(timeout);
+    let mut builder = crate::shared::http::blocking_client_builder().timeout(timeout);
     if let Some(proxy_url) = runtime.and_then(HookRuntime::request_proxy_url) {
         let proxy = reqwest::Proxy::all(proxy_url)
             .with_context(|| format!("invalid proxy URL for hook runtime: {}", proxy_url))?;

@@ -113,7 +113,7 @@ struct IvpnSessionStatusResponse {
 }
 
 pub fn api_client() -> Result<Client> {
-    Ok(Client::builder()
+    Ok(crate::shared::http::client_builder()
         .user_agent("tunmux")
         .cookie_store(true)
         .build()?)

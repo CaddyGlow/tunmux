@@ -61,7 +61,9 @@ struct MullvadDeviceResponse {
 }
 
 pub fn api_client() -> Result<Client> {
-    Ok(Client::builder().user_agent("tunmux").build()?)
+    Ok(crate::shared::http::client_builder()
+        .user_agent("tunmux")
+        .build()?)
 }
 
 pub async fn login(account_number: &str) -> Result<MullvadLoginData> {

@@ -25,7 +25,7 @@ pub struct AirVpnClient {
 
 impl AirVpnClient {
     pub fn new() -> Result<Self> {
-        let http = reqwest::Client::builder()
+        let http = crate::shared::http::client_builder()
             .user_agent(USER_AGENT)
             .redirect(reqwest::redirect::Policy::none())
             .connect_timeout(std::time::Duration::from_secs(10))

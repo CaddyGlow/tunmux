@@ -6,6 +6,7 @@ pub mod crypto;
 pub mod daemonize;
 pub mod executable;
 pub mod hooks;
+pub mod http;
 pub mod latency;
 pub mod persistence;
 pub mod progress;

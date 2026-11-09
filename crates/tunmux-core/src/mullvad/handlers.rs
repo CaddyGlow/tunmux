@@ -440,14 +440,16 @@ pub fn country_code_from_location(location: &str) -> String {
 }
 
 pub fn api_client() -> anyhow::Result<Client> {
-    Ok(Client::builder().user_agent("tunmux").build()?)
+    Ok(crate::shared::http::client_builder()
+        .user_agent("tunmux")
+        .build()?)
 }
 
 pub fn mullvad_web_client() -> anyhow::Result<Client> {
     let cookie_store = Arc::new(reqwest_cookie_store::CookieStoreMutex::new(
         reqwest_cookie_store::CookieStore::default(),
     ));
-    Ok(Client::builder()
+    Ok(crate::shared::http::client_builder()
         .user_agent("tunmux")
         .cookie_provider(cookie_store)
         .build()?)

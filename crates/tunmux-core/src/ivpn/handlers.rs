@@ -598,7 +598,7 @@ fn ensure_api_success(code: i64, message: &str, action: &str) -> anyhow::Result<
 }
 
 pub fn api_client() -> anyhow::Result<Client> {
-    Ok(Client::builder()
+    Ok(crate::shared::http::client_builder()
         .user_agent("tunmux")
         .cookie_store(true)
         .build()?)
@@ -607,7 +607,7 @@ pub fn api_client() -> anyhow::Result<Client> {
 pub fn web_client() -> anyhow::Result<Client> {
     // IVPN web account endpoints are currently rate-limited on IPv6 from some networks.
     // Bind to an IPv4 local address so outbound connections use IPv4.
-    Ok(Client::builder()
+    Ok(crate::shared::http::client_builder()
         .user_agent("tunmux")
         .cookie_store(true)
         .local_address(IpAddr::V4(Ipv4Addr::UNSPECIFIED))

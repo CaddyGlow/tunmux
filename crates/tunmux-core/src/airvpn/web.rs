@@ -223,7 +223,7 @@ impl VpnSession {
 
 impl AirVpnWeb {
     fn build_client(cookie_store: Arc<CookieStoreMutex>) -> anyhow::Result<reqwest::Client> {
-        reqwest::Client::builder()
+        crate::shared::http::client_builder()
             .cookie_provider(cookie_store)
             .redirect(redirect::Policy::none())
             .user_agent("tunmux/0.1")
@@ -979,7 +979,7 @@ pub struct AirVpnWebApi {
 impl AirVpnWebApi {
     /// Create with an explicit API key.
     pub fn with_key(api_key: &str) -> anyhow::Result<Self> {
-        let client = reqwest::Client::builder()
+        let client = crate::shared::http::client_builder()
             .user_agent("tunmux/0.1")
             .build()
             .context("failed to build HTTP client")?;
